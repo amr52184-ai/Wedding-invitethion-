@@ -1,0 +1,66 @@
+// ===== Countdown =====
+const weddingDate = new Date("July 17, 2026 19:00:00").getTime();
+const countdown = document.getElementById("countdown");
+
+const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+
+    if (distance < 0) {
+        clearInterval(timer);
+        countdown.innerHTML = "💍 Today is our Wedding Day!";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdown.innerHTML =
+        `${days} Days • ${hours} Hours • ${minutes} Minutes • ${seconds} Seconds`;
+
+}, 1000);
+
+// ===== Music =====
+const music = new Audio("music.mp3");
+music.loop = true;
+
+const btn = document.getElementById("musicBtn");
+
+btn.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        btn.innerHTML = "🔇 Pause Music";
+    } else {
+        music.pause();
+        btn.innerHTML = "🎵 Play Music";
+    }
+});
+
+// ===== Floating Golden Sparkles =====
+setInterval(() => {
+    const sparkle = document.createElement("div");
+
+    sparkle.innerHTML = "✨";
+
+    sparkle.style.position = "fixed";
+    sparkle.style.left = Math.random() * window.innerWidth + "px";
+    sparkle.style.top = window.innerHeight + "px";
+    sparkle.style.fontSize = (10 + Math.random() * 20) + "px";
+    sparkle.style.pointerEvents = "none";
+    sparkle.style.opacity = "0.8";
+    sparkle.style.transition = "all 6s linear";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+        sparkle.style.top = "-50px";
+        sparkle.style.opacity = "0";
+    }, 100);
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 6000);
+
+}, 500);
